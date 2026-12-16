@@ -6,7 +6,7 @@ Before the release I did a dry run: I built the unreleased code and generated th
 
 A page can now have a `date`, and a section can list its pages by it with `childOrder: dateDesc`. A new post shows up first without renumbering anything. Until now I gave the newest post the lowest `order` and ran a Python script to rebuild the cards on the year page and the home page. That script is deleted. The home page now just says `"latest": { "from": "/tech", "limit": 4 }`, and a page can show the newest dated pages from anywhere on the site.
 
-The same dates drive **Atom feeds**. Set `"feed": true` on a section and vados publishes `feed.xml` with every post's summary and full content. For now a feed lists only the direct children of the page it is on. On this blog the posts sit one level down, under the year, so the feed lives at [/tech/2026/feed.xml](/tech/2026/feed.xml). I'd like it to look deeper, as `latest` already does.
+The same dates drive **Atom feeds**. Set `"feed": true` on a section and vados publishes `feed.xml` with every post's summary and full content. For now a feed lists only the direct children of the page it is on. On this blog the posts sit one level down, under the year, so the feed lives at `/tech/2026/feed.xml` (since moved to [/tech/feed.xml](/tech/feed.xml)). I'd like it to look deeper, as `latest` already does.
 
 ## Being found
 

@@ -1,0 +1,11 @@
+{
+  "title": "The factory doesn't commit",
+  "subTitle": "Running a software factory from Claude Code to Antigravity, why git commit stays manual, and a month of releases",
+  "image": "/photos/not-entirely-convinced",
+  "icon": "factory",
+  "summary": "How my swamp software factory for skilj moved from Claude Code to Antigravity while keeping git commit manual, plus skilj.dev, vados 0.7.0, schema_registry_converter 6.1.0 and a month of skilj work.",
+  "content": "post.md",
+  "leftNotifications": [],
+  "rightNotifications": [],
+  "date": "2026-12-16T16:30"
+}

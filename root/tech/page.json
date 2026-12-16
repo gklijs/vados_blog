@@ -8,10 +8,15 @@
   "order": 1,
   "leftNotifications": [],
   "rightNotifications": [],
-  "childOrder": "dateDesc",
   "latest": {
     "from": "/tech",
     "limit": 3,
     "depth": 2
+  },
+  "feed": {
+    "title": "Gerard Klijs: tech",
+    "from": "/tech",
+    "depth": 2,
+    "limit": 20
   }
 }

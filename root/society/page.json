@@ -8,10 +8,15 @@
   "order": 2,
   "leftNotifications": [],
   "rightNotifications": [],
-  "childOrder": "dateDesc",
   "latest": {
     "from": "/society",
     "limit": 3,
     "depth": 2
+  },
+  "feed": {
+    "title": "Gerard Klijs: society",
+    "from": "/society",
+    "depth": 2,
+    "limit": 20
   }
 }
