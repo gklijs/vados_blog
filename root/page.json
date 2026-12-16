@@ -32,8 +32,20 @@
     }
   ],
   "latest": {
-    "from": "/tech",
+    "from": [
+      "/tech",
+      "/society"
+    ],
     "limit": 4,
     "depth": 2
+  },
+  "feed": {
+    "title": "Gerard Klijs",
+    "from": [
+      "/tech",
+      "/society"
+    ],
+    "depth": 2,
+    "limit": 20
   }
 }

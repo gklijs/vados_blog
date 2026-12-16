@@ -72,8 +72,10 @@ Green means allowed, red refused, and yellow is held back or hidden. The diagram
 [`docs/authorization.md`](https://github.com/gklijs/SkilJ/blob/main/docs/authorization.md), which has
 the complete set.
 
-<pre class="mermaid">
+```mermaid
 flowchart TD
+    accTitle: Command submission flow
+    accDescr: How skilj authenticates, checks idempotency and approval policy, locks the bounded context, runs decide(), and appends events in one transaction.
     IN(["A command arrives<br/>(JWT or id.secret token)"]):::start --> AUTH{"Authenticated, and allowed<br/>to submit this command?"}:::decision
     AUTH -- no --> DENY["Refused.<br/>decide() never runs"]:::deny
     AUTH -- yes --> IDEM["Check the idempotency key"]:::step
@@ -91,7 +93,7 @@ flowchart TD
     classDef allow fill:#1e6b3a,stroke:#6fcf97,color:#fff
     classDef deny fill:#8b2635,stroke:#f2868f,color:#fff
     classDef hide fill:#6b5a1e,stroke:#e6c76f,color:#fff
-</pre>
+```
 
 ## Two ways in, two kinds of token
 
@@ -101,8 +103,10 @@ which resolves to a Role and its grants. Narrow agents and automated callers com
 `id.secret` token that is scoped to exactly one registered type, and optionally to one owner. An agent
 that handles refunds can ask for refunds for that customer, and nothing else.
 
-<pre class="mermaid">
+```mermaid
 flowchart LR
+    accTitle: GraphQL and REST authentication tracks
+    accDescr: GraphQL callers authenticate with a JWT mapped to a Role and its RoleAccessMapping grants, while REST callers use a scoped id.secret AccessToken; both reach the bounded context.
     subgraph GQL["GraphQL: HTTP and WebSocket"]
         direction LR
         JWT["Bearer JWT<br/>signed by your IdP"]:::step --> ROLE["Role<br/>matched on external_subject"]:::step
@@ -121,7 +125,7 @@ flowchart LR
     classDef start fill:#1f4e79,stroke:#7fb3e6,color:#fff
     classDef step fill:#2d3748,stroke:#718096,color:#fff
     classDef store fill:#4a2d6b,stroke:#b79ae0,color:#fff
-</pre>
+```
 
 The second track is the keyhole I described in the security post. What 0.2.0 changes is the first track:
 what a grant can actually hold.
@@ -143,8 +147,10 @@ a schema in which the projection doesn't exist.
 The second half of the design is who can hand them out, because that's where this kind of thing usually
 goes wrong:
 
-<pre class="mermaid">
+```mermaid
 flowchart TD
+    accTitle: Capability delegation rules
+    accDescr: Superadmins can change any grant's capabilities, while context admins can only change other grants in their own bounded context using capabilities from their delegable set.
     A(["grantCapability or revokeCapability"]):::start --> W{"Who is calling?"}:::decision
     W -- Superadmin --> SUP["May change any grant's capabilities,<br/>its own included"]:::step
     W -- "Admin grant" --> ADM1{"Target grant is in the admin's<br/>own bounded context?"}:::decision
@@ -163,7 +169,7 @@ flowchart TD
     classDef step fill:#2d3748,stroke:#718096,color:#fff
     classDef allow fill:#1e6b3a,stroke:#6fcf97,color:#fff
     classDef deny fill:#8b2635,stroke:#f2868f,color:#fff
-</pre>
+```
 
 A superadmin decides which capabilities a context admin may hand out, and the admin can hand those to
 other grants in their own context, never to their own. So an admin can run a team without being able to
@@ -261,13 +267,5 @@ that isn't written down, I'd like to hear about it, and a real hole goes through
 
 - GitHub: [gklijs/SkilJ](https://github.com/gklijs/SkilJ)
 - crates.io: [skilj](https://crates.io/crates/skilj)
-
-<script>
-import("https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs").then(function (m) {
-  var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-  m.default.initialize({ startOnLoad: false, theme: dark ? "dark" : "default" });
-  m.default.run({ querySelector: "pre.mermaid" });
-});
-</script>
 
 *Photo: [One at a time](/photos/2026/one-at-a-time), by me.*

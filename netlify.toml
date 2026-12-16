@@ -11,13 +11,21 @@
       && curl --proto '=https' --tlsv1.2 -sSfL -O "$release/$archive" -O "$release/$archive.sha256" \
       && sha256sum -c "$archive.sha256" \
       && tar -xzf "$archive") \
-    && npm install && npm run build \
+    && npm ci && npm run build \
     && "$HOME/vados/vados-$VADOS_VERSION-x86_64-unknown-linux-musl/vados" generate --source root --img-source imgroot --destination public --check-links\
     """
 
 [build.environment]
   # The vados release this site builds with. Change it to upgrade.
-  VADOS_VERSION = "0.6.0"
+  VADOS_VERSION = "0.7.0"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
 
 # Image variants keep their name when a photo is replaced, so they are cached
 # for a week rather than forever. HTML and CSS keep Netlify's default of
@@ -33,3 +41,14 @@
   for = "/*.md"
   [headers.values]
     Content-Type = "text/markdown; charset=utf-8"
+
+# Feeds moved from the 2026 year pages to durable section URLs.
+[[redirects]]
+  from = "/tech/2026/feed.xml"
+  to = "/tech/feed.xml"
+  status = 301
+
+[[redirects]]
+  from = "/society/2026/feed.xml"
+  to = "/society/feed.xml"
+  status = 301

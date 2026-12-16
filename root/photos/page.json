@@ -8,7 +8,6 @@
   "order": 3,
   "leftNotifications": [],
   "rightNotifications": [],
-  "childOrder": "dateDesc",
   "latest": {
     "from": "/photos",
     "limit": 3,

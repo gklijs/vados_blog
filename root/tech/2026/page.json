@@ -13,9 +13,5 @@
     "from": "/tech/2026",
     "limit": 50,
     "depth": 1
-  },
-  "feed": {
-    "title": "Gerard Klijs: tech",
-    "limit": 20
   }
 }
